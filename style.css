@@ -1,0 +1,525 @@
+:root {
+    --navy: #14325c;
+    --navy-gelap: #0c1f3a;
+    --biru: #2a6fb5;
+    --emas: #f2b632;
+    --emas-muda: #ffe3a1;
+    --krem: #fdf8ee;
+    --putih: #ffffff;
+    --teks: #2b3445;
+    --abu: #5a6577;
+    --bayangan: 0 6px 18px rgba(20, 50, 92, 0.12);
+
+    /* Warna tambahan tiap bagian */
+    --langit: #eaf3fb;
+    --teal: #0f4c4a;
+    --teal-terang: #5fd1c0;
+    --hijau: #1f6f4a;
+    --hijau-terang: #2e9b6a;
+    --sage: #eef6f0;
+    --peach: #fff1d6;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--krem);
+    color: var(--teks);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===== HEADER ===== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(90deg, var(--navy-gelap), var(--navy));
+    color: var(--putih);
+    padding: 14px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 4px solid var(--emas);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    background-color: var(--emas);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.logo h2 {
+    font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.logo p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--emas);
+    font-weight: bold;
+}
+
+nav a {
+    color: var(--putih);
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: 600;
+    font-size: 15px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--emas);
+    border-bottom-color: var(--emas);
+}
+
+/* ===== TOMBOL ===== */
+.btn {
+    display: inline-block;
+    background-color: var(--emas);
+    color: var(--navy-gelap);
+    padding: 13px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(242, 182, 50, 0.4);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--putih);
+    transform: translateY(-3px);
+}
+
+/* ===== LABEL KECIL ===== */
+.label {
+    display: inline-block;
+    background-color: rgba(242, 182, 50, 0.18);
+    color: var(--emas);
+    border: 1px solid var(--emas);
+    padding: 4px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+/* ===== SECTION UMUM ===== */
+section {
+    padding: 70px 8%;
+    background-color: var(--bg, var(--krem));
+}
+
+section h2 {
+    text-align: center;
+    color: var(--judul, var(--navy));
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background-color: var(--aksen, var(--emas));
+    border-radius: 4px;
+    margin: 12px auto 0;
+}
+
+.subjudul {
+    text-align: center;
+    color: var(--abu);
+    max-width: 600px;
+    margin: 12px auto 40px;
+}
+
+/* ===== 1. BANNER (navy + emas) ===== */
+.hero {
+    min-height: 520px;
+    background:
+        linear-gradient(135deg, rgba(12, 31, 58, 0.88), rgba(42, 111, 181, 0.55)),
+        url("gambar/gedung-perpustakaan.jpg") center/cover no-repeat,
+        linear-gradient(135deg, var(--navy-gelap), var(--biru));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--putih);
+    padding: 60px 8%;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--emas);
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #eef3fa;
+}
+
+/* ===== 2. LAYANAN (biru langit) ===== */
+.menu-layanan {
+    --bg: var(--langit);
+    --judul: var(--navy);
+    --aksen: var(--biru);
+}
+
+.layanan-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.layanan-card {
+    background-color: var(--putih);
+    padding: 30px 22px;
+    border-radius: 16px;
+    box-shadow: var(--bayangan);
+    text-align: center;
+    border-top: 4px solid var(--biru);
+    transition: 0.3s;
+}
+
+.layanan-card:hover {
+    transform: translateY(-6px);
+}
+
+.layanan-card .icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background-color: var(--langit);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.layanan-card h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.layanan-card p {
+    color: var(--abu);
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.layanan-card a {
+    color: var(--biru);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.layanan-card a:hover {
+    color: var(--navy);
+}
+
+/* ===== 3. PROFIL (putih + emas) ===== */
+.profil {
+    --bg: var(--putih);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.profil-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: var(--bayangan);
+    border: 6px solid var(--emas-muda);
+    background-color: var(--langit);
+}
+
+.profil-text .label {
+    color: var(--navy);
+    background-color: var(--emas-muda);
+}
+
+.profil-text h2 {
+    text-align: left;
+    font-size: 30px;
+}
+
+.profil-text h2::after {
+    margin: 12px 0 0;
+}
+
+.profil-text p {
+    margin: 16px 0;
+    color: var(--abu);
+}
+
+/* ===== 4. GALERI (peach) ===== */
+.koleksi {
+    --bg: var(--peach);
+    --aksen: var(--emas);
+}
+
+.koleksi-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.buku {
+    background-color: var(--putih);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--bayangan);
+    transition: 0.3s;
+}
+
+.buku:hover {
+    transform: translateY(-6px);
+}
+
+.buku img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background-color: var(--langit);
+}
+
+.buku h3 {
+    color: var(--navy);
+    padding: 16px 18px 4px;
+}
+
+.buku p {
+    color: var(--abu);
+    font-size: 14px;
+    padding: 0 18px 20px;
+}
+
+/* ===== 5. FASILITAS (hijau) ===== */
+.fasilitas {
+    --bg: var(--sage);
+    --judul: var(--hijau);
+    --aksen: var(--hijau-terang);
+}
+
+.fasilitas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.fasilitas-card {
+    background-color: var(--putih);
+    padding: 30px 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: var(--bayangan);
+    border-bottom: 4px solid var(--hijau-terang);
+    transition: 0.3s;
+}
+
+.fasilitas-card:hover {
+    transform: translateY(-6px);
+}
+
+.fasilitas-card span {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.fasilitas-card h3 {
+    color: var(--hijau);
+    margin-bottom: 6px;
+}
+
+.fasilitas-card p {
+    color: var(--abu);
+    font-size: 15px;
+}
+
+/* ===== 6. JAM OPERASIONAL (teal) ===== */
+.jam {
+    --bg: var(--teal);
+    --judul: var(--putih);
+    --aksen: var(--teal-terang);
+    color: var(--putih);
+}
+
+.jam-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 36px;
+}
+
+.jam-container > div {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(95, 209, 192, 0.5);
+    border-radius: 16px;
+    padding: 26px 20px;
+    text-align: center;
+}
+
+.jam-container h3 {
+    color: var(--teal-terang);
+    margin-bottom: 6px;
+}
+
+.jam-container p {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.catatan {
+    text-align: center;
+    max-width: 640px;
+    margin: 30px auto 0;
+    color: #cfeeea;
+    font-size: 14px;
+}
+
+/* ===== 7. KONTAK (navy + emas) ===== */
+.kontak {
+    --bg: var(--navy-gelap);
+    --judul: var(--putih);
+    --aksen: var(--emas);
+    color: var(--putih);
+    text-align: center;
+}
+
+.kontak p {
+    margin: 14px 0;
+    color: #e3eaf5;
+}
+
+.kontak p a {
+    color: var(--emas);
+    font-weight: bold;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.kontak p a:hover {
+    text-decoration: underline;
+}
+
+.kontak .btn {
+    margin-top: 20px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: var(--navy);
+    color: var(--putih);
+    text-align: center;
+    padding: 34px 8% 24px;
+    border-top: 4px solid var(--emas);
+}
+
+footer h3 {
+    color: var(--emas);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #d5deee;
+    font-size: 14px;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+footer .copyright {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+    color: #9fb0cc;
+}
+
+/* ===== LOMPAT KE BAGIAN (agar tidak tertutup header) ===== */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* ===== HP / LAYAR KECIL ===== */
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 0;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .profil {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-image img {
+        height: 260px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
